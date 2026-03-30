@@ -11,7 +11,7 @@ class SettingsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeaderSection(),
+            _buildHeaderSection(context),
 
             const SizedBox(height: 48),
 
@@ -29,9 +29,22 @@ class SettingsPage extends StatelessWidget {
             ),
 
             const SizedBox(height: 54),
-            _buildSettingItem('Terms of service', Icons.build_outlined),
+            
+            GestureDetector(
+              onTap: () {
+                Navigator.pushNamed(context, '/terms');
+              },
+              child: _buildSettingItem('Terms of service', Icons.build_outlined),
+            ),
+            
             const Spacer(),
-            _buildLogoutButton(),
+            
+            GestureDetector(
+              onTap: () {
+                Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+              },
+              child: _buildLogoutButton(),
+            ),
 
             const SizedBox(height: 90),
           ],
@@ -40,13 +53,18 @@ class SettingsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderSection() {
-    return const Padding(
-      padding: EdgeInsets.only(left: 20, top: 20),
-      child: Icon(
-        Icons.arrow_back,
-        color: Colors.black,
-        size: 30,
+  Widget _buildHeaderSection(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, top: 20),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.pushNamedAndRemoveUntil(context, '/main', (route) => false);
+        },
+        child: const Icon(
+          Icons.arrow_back,
+          color: Colors.black,
+          size: 30,
+        ),
       ),
     );
   }
@@ -69,9 +87,7 @@ class SettingsPage extends StatelessWidget {
               color: Colors.black87,
               size: 24,
             ),
-            
             const SizedBox(width: 20), 
-            
             Expanded(
               child: Text(
                 title,
@@ -83,7 +99,6 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
             ),
-
             const Icon(
               Icons.arrow_forward_ios,
               color: Colors.black,

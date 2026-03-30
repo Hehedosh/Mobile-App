@@ -9,7 +9,7 @@ class CreateTaskPage extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          _buildHeader(), 
+          _buildHeader(context),
           Expanded(
             child: _buildTaskForm(),
           ),
@@ -18,7 +18,7 @@ class CreateTaskPage extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Container(
       width: double.infinity,
       height: 196,
@@ -29,19 +29,23 @@ class CreateTaskPage extends StatelessWidget {
           bottomRight: Radius.circular(50),
         ),
       ),
-      child: const Stack(
+      child: Stack(
         children: [
           Positioned(
             left: 20,
             top: 60,
-            child: Icon(
-              Icons.arrow_back,
-              color: Color(0xFF060606),
-              size: 30,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pushNamedAndRemoveUntil(context, '/main', (route) => false);
+              },
+              child: const Icon(
+                Icons.arrow_back,
+                color: Color(0xFF060606),
+                size: 30,
+              ),
             ),
           ),
-          
-          Center(
+          const Center(
             child: Padding(
               padding: EdgeInsets.only(top: 40),
               child: Text(
@@ -92,7 +96,7 @@ class CreateTaskPage extends StatelessWidget {
 
   Widget _buildInputField(String hint, {int maxLines = 1, IconData? icon}) {
     return TextField(
-      enabled: false, 
+      enabled: false,
       maxLines: maxLines,
       decoration: InputDecoration(
         hintText: hint,
@@ -102,9 +106,7 @@ class CreateTaskPage extends StatelessWidget {
           fontSize: 19,
           fontWeight: FontWeight.w400,
         ),
-        suffixIcon: icon != null
-            ? Icon(icon, color: Colors.black54)
-            : null,
+        suffixIcon: icon != null ? Icon(icon, color: Colors.black54) : null,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
@@ -112,7 +114,7 @@ class CreateTaskPage extends StatelessWidget {
             width: 2,
           ),
         ),
-        disabledBorder: OutlineInputBorder( 
+        disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
             color: Color(0xFF060606),
@@ -124,11 +126,11 @@ class CreateTaskPage extends StatelessWidget {
   }
 
   Widget _buildAddButton() {
-    return Container( 
+    return Container(
       width: double.infinity,
       height: 50,
-      decoration: BoxDecoration(
-        color: const Color(0xFFD65858),
+      decoration: const BoxDecoration(
+        color: Color(0xFFD65858),
       ),
       child: const Center(
         child: Text(

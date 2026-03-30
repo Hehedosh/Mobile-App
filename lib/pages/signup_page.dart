@@ -50,9 +50,9 @@ class SignUpPage extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 67),
-                _buildRegisterButton(),
+                _buildRegisterButton(context), 
                 const SizedBox(height: 22),
-                _buildSignInRedirect(), 
+                _buildSignInRedirect(context), 
               ],
             ),
           ),
@@ -61,46 +61,56 @@ class SignUpPage extends StatelessWidget {
     );
   }
 
-  Widget _buildRegisterButton() {
-    return Container(
-      width: double.infinity, 
-      height: 56,
-      color: const Color(0xFFD65858),
-      child: const Center(
-        child: Text(
-          'REGISTER',
-          style: TextStyle(
-            color: Colors.white, 
-            fontSize: 20, 
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
+  Widget _buildRegisterButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamedAndRemoveUntil(context, '/main', (route) => false);
+      },
+      child: Container(
+        width: double.infinity, 
+        height: 56,
+        color: const Color(0xFFD65858),
+        child: const Center(
+          child: Text(
+            'REGISTER',
+            style: TextStyle(
+              color: Colors.white, 
+              fontSize: 20, 
+              fontFamily: 'Inter',
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildSignInRedirect() {
-    return const Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: 'Already Have An Account? ', 
-            style: TextStyle(
-              color: Colors.black, 
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
+  Widget _buildSignInRedirect(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pop(context);
+      },
+      child: const Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: 'Already Have An Account? ', 
+              style: TextStyle(
+                color: Colors.black, 
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          TextSpan(
-            text: 'Sign In', 
-            style: TextStyle(
-              color: Color(0xFFD65858), 
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
+            TextSpan(
+              text: 'Sign In', 
+              style: TextStyle(
+                color: Color(0xFFD65858), 
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

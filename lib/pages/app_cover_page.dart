@@ -18,7 +18,7 @@ class AppCoverPage extends StatelessWidget {
             children: [
               Image.asset(
                 'assets/images/app_cover.png',
-                width: double.infinity, // Розтягуємо картинку
+                width: double.infinity, 
                 height: 253,
                 fit: BoxFit.contain,
               ),
@@ -44,7 +44,7 @@ class AppCoverPage extends StatelessWidget {
 
               const Text(
                 'Welcome to Getting Things With ToDos! Your journey to better productivity starts here',
-                textAlign: TextAlign.center, // Змінив на center, бо на всю ширину виглядає краще
+                textAlign: TextAlign.center, 
                 style: TextStyle(
                   color: Color(0xFF929292),
                   fontSize: 18,
@@ -60,9 +60,10 @@ class AppCoverPage extends StatelessWidget {
 
               GestureDetector(
                 onTap: () {
+                  Navigator.pushReplacementNamed(context, '/login');
                 },
                 child: Container(
-                  width: double.infinity, // Розтягуємо кнопку на всю доступну ширину
+                  width: double.infinity, 
                   height: 56,
                   decoration: const BoxDecoration(
                     color: Color(0xFFD65858),

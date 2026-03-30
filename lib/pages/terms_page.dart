@@ -25,13 +25,18 @@ class TermsOfServicePage extends StatelessWidget {
     );
   }
 
-Widget _buildHeader(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(left: 20, top: 20),
-      child: Icon( 
-        Icons.arrow_back,
-        color: Colors.black,
-        size: 30,
+  Widget _buildHeader(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, top: 20),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.pop(context);
+        },
+        child: const Icon(
+          Icons.arrow_back,
+          color: Colors.black,
+          size: 30,
+        ),
       ),
     );
   }
@@ -73,8 +78,8 @@ Widget _buildHeader(BuildContext context) {
           _sectionTitle('General Data Protection Regulation (GDPR)'),
           const SizedBox(height: 12),
           _sectionBody(
-            '•  The GDPR is a comprehensive data protection law that applies to all entities processing the personal data of EU residents, regardless of where the entity is based.\n' 
-            '•  It mandates clear consent for data collection, gives individuals rights over their data (like access, rectification, and erasure rights), and requires data processors to implement protective measures.\n' 
+            '•  The GDPR is a comprehensive data protection law that applies to all entities processing the personal data of EU residents, regardless of where the entity is based.\n'
+            '•  It mandates clear consent for data collection, gives individuals rights over their data (like access, rectification, and erasure rights), and requires data processors to implement protective measures.\n'
             '•  Non-compliance can result in significant fines, up to 4% of annual global turnover or €20 million, whichever is higher.',
           ),
           const Padding(
@@ -84,8 +89,8 @@ Widget _buildHeader(BuildContext context) {
           _sectionTitle('Children’s Online Privacy Protection Act (COPPA)'),
           const SizedBox(height: 12),
           _sectionBody(
-            '•  COPPA applies to websites and online services (including mobile apps) that collect information from children under the age of 13.\n' 
-            '•  It requires obtaining verifiable parental consent before collecting personal information from children, providing a clear privacy policy, and maintaining the confidentiality and security of the information.\n' 
+            '•  COPPA applies to websites and online services (including mobile apps) that collect information from children under the age of 13.\n'
+            '•  It requires obtaining verifiable parental consent before collecting personal information from children, providing a clear privacy policy, and maintaining the confidentiality and security of the information.\n'
             '•  Non-compliance can result in civil penalties.',
           ),
         ],
